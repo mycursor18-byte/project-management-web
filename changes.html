@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changes - Çelebi Digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-project-diagram"></i> Çelebi Digital</h1>
+                <p>Change Management</p>
+            </div>
+            <nav class="nav">
+                <a class="nav-btn" href="index.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a class="nav-btn" href="projects.html"><i class="fas fa-tasks"></i> Projects</a>
+                <a class="nav-btn active" href="changes.html"><i class="fas fa-exchange-alt"></i> Changes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="module active">
+            <div class="container">
+                <div class="module-header">
+                    <h2><i class="fas fa-exchange-alt"></i> Change Management</h2>
+                    <button id="addChangeBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Change</button>
+                </div>
+
+                <div id="changeModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="changeModalTitle">Add New Change Request</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <form id="changeForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="changeNumber">CM Number</label>
+                                    <input type="text" id="changeNumber" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeCompany">Company</label>
+                                    <select id="changeCompany" required>
+                                        <option value="">Select Company</option>
+                                        <option value="Global">Global</option>
+                                        <option value="Local">Local</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeCategory">Change Request Category</label>
+                                    <select id="changeCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Enhancement">Enhancement</option>
+                                        <option value="Customization">Customization</option>
+                                        <option value="Bug Fix">Bug Fix</option>
+                                        <option value="New Feature">New Feature</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeProjectName">Project Name</label>
+                                    <input type="text" id="changeProjectName" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="changeDescription">Description</label>
+                                    <textarea id="changeDescription" rows="3" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeRequestor">Requestor</label>
+                                    <input type="text" id="changeRequestor" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeRequestDate">Request Date</label>
+                                    <input type="date" id="changeRequestDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeItem">Change Item</label>
+                                    <select id="changeItem" required>
+                                        <option value="">Select Item</option>
+                                        <option value="PowerApps">PowerApps</option>
+                                        <option value="Dashboard">Dashboard</option>
+                                        <option value="Database">Database</option>
+                                        <option value="API">API</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changePriority">Priority</label>
+                                    <select id="changePriority" required>
+                                        <option value="">Select Priority</option>
+                                        <option value="High">High</option>
+                                        <option value="Normal">Normal</option>
+                                        <option value="Low">Low</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeRiskLevel">Risk Level</label>
+                                    <select id="changeRiskLevel" required>
+                                        <option value="">Select Risk Level</option>
+                                        <option value="High">High</option>
+                                        <option value="Medium">Medium</option>
+                                        <option value="Low">Low</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeProcessStatus">Change Process Status</label>
+                                    <select id="changeProcessStatus" required>
+                                        <option value="">Select Status</option>
+                                        <option value="Draft">Draft</option>
+                                        <option value="Review">Review</option>
+                                        <option value="Approved">Approved</option>
+                                        <option value="Rejected">Rejected</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeImplementationStatus">Implementation Status</label>
+                                    <select id="changeImplementationStatus" required>
+                                        <option value="">Select Status</option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="In Progress">In Progress</option>
+                                        <option value="Success">Success</option>
+                                        <option value="Failed">Failed</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeBeginDate">Begin Date</label>
+                                    <input type="date" id="changeBeginDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="changeEndDate">End Date</label>
+                                    <input type="date" id="changeEndDate">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Change</button>
+                                <button type="button" class="btn btn-secondary" id="cancelChange">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="changesTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>CM Number</th>
+                                <th>Company</th>
+                                <th>Category</th>
+                                <th>Project Name</th>
+                                <th>Description</th>
+                                <th>Requestor</th>
+                                <th>Request Date</th>
+                                <th>Change Item</th>
+                                <th>Priority</th>
+                                <th>Risk Level</th>
+                                <th>Process Status</th>
+                                <th>Implementation Status</th>
+                                <th>Begin Date</th>
+                                <th>End Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="changesTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><p>&copy; 2025 Çelebi Digital. All rights reserved.</p></div>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script src="changes.js"></script>
+</body>
+</html>
+

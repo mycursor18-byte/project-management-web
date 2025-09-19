@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Vercel local metadata
+.vercel/
+
+# Env files
+.env
+.env.*
+
+# Local SQLite
+local.db
+
+# OS junk
+.DS_Store
+Thumbs.db

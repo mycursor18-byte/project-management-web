@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Çelebi Digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-project-diagram"></i> Çelebi Digital</h1>
+                <p>Project Management</p>
+            </div>
+            <nav class="nav">
+                <a class="nav-btn" href="index.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+                <a class="nav-btn active" href="projects.html"><i class="fas fa-tasks"></i> Projects</a>
+                <a class="nav-btn" href="changes.html"><i class="fas fa-exchange-alt"></i> Changes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="module active">
+            <div class="container">
+                <div class="module-header">
+                    <h2><i class="fas fa-tasks"></i> Project Management</h2>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <button id="addProjectBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Project</button>
+                    </div>
+                </div>
+
+                <div id="projectModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h3 id="modalTitle">Add New Project</h3>
+                            <span class="close">&times;</span>
+                        </div>
+                        <form id="projectForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="projectSrNo">Sr. No</label>
+                                    <input type="number" id="projectSrNo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectLoadType">Load Type</label>
+                                    <select id="projectLoadType" required>
+                                        <option value="">Select Load Type</option>
+                                        <option value="GH">GH</option>
+                                        <option value="Cargo">Cargo</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectCountry">Country</label>
+                                    <select id="projectCountry" required>
+                                        <option value="">Select Country</option>
+                                        <option value="IND">IND</option>
+                                        <option value="IST">IST</option>
+                                        <option value="BUD">BUD</option>
+                                        <option value="TZN">TZN</option>
+                                        <option value="CGK">CGK</option>
+                                        <option value="ISTW">ISTW</option>
+                                        <option value="BUDW">BUDW</option>
+                                        <option value="FRA">FRA</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectName">Project Name</label>
+                                    <input type="text" id="projectName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectPriority">Priority</label>
+                                    <select id="projectPriority">
+                                        <option value="">Select Priority</option>
+                                        <option value="High">High</option>
+                                        <option value="Medium">Medium</option>
+                                        <option value="Low">Low</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectApp">App</label>
+                                    <select id="projectApp">
+                                        <option value="">Select App</option>
+                                        <option value="YES">YES</option>
+                                        <option value="NO">NO</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectDashboard">Dashboard</label>
+                                    <select id="projectDashboard">
+                                        <option value="">Select Dashboard</option>
+                                        <option value="YES">YES</option>
+                                        <option value="NO">NO</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectStatus">Status</label>
+                                    <select id="projectStatus" required>
+                                        <option value="">Select Status</option>
+                                        <option value="LIVE">LIVE</option>
+                                        <option value="FRD">FRD</option>
+                                        <option value="TBE">TBE</option>
+                                        <option value="PIP">PIP</option>
+                                        <option value="DEV">DEV</option>
+                                        <option value="UAT">UAT</option>
+                                        <option value="NA">NA</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectDate">Date</label>
+                                    <input type="date" id="projectDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectStartDate">Start Date</label>
+                                    <input type="date" id="projectStartDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectEndDate">End Date</label>
+                                    <input type="date" id="projectEndDate">
+                                </div>
+                                <div class="form-group">
+                                    <label for="projectManager">Project Manager</label>
+                                    <input type="text" id="projectManager">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="projectRemark">Remark</label>
+                                    <textarea id="projectRemark" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Save Project</button>
+                                <button type="button" class="btn btn-secondary" id="cancelProject">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="projectsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Sr.No</th>
+                                <th>Load Type</th>
+                                <th>Country</th>
+                                <th>Project Name</th>
+                                <th>Priority</th>
+                                <th>App</th>
+                                <th>Dashboard</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Manager</th>
+                                <th>Remark</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><p>&copy; 2025 Çelebi Digital. All rights reserved.</p></div>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script src="projects.js"></script>
+</body>
+</html>
+

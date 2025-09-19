@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Çelebi Digital - Project Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-project-diagram"></i> Çelebi Digital</h1>
+                <p>Project Management & Change Management System</p>
+            </div>
+            <nav class="nav">
+                <a class="nav-btn active" href="index.html">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a class="nav-btn" href="projects.html">
+                    <i class="fas fa-tasks"></i> Projects
+                </a>
+                <a class="nav-btn" href="changes.html">
+                    <i class="fas fa-exchange-alt"></i> Changes
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Module (standalone page) -->
+        <section id="dashboard" class="module active">
+            <div class="container">
+                <h2><i class="fas fa-chart-pie"></i> Project Management Dashboard</h2>
+
+                <!-- Top Slicers / Tiles -->
+                <div class="tile-bar">
+                    <div class="tile-grid">
+                        <button class="tile tile-status" data-status="TBE">
+                            <div class="tile-title">TBE</div>
+                            <div class="tile-value" id="count-tbe">0</div>
+                        </button>
+                        <button class="tile tile-status" data-status="FRD">
+                            <div class="tile-title">FRD</div>
+                            <div class="tile-value" id="count-frd">0</div>
+                        </button>
+                        <button class="tile tile-status" data-status="LIVE">
+                            <div class="tile-title">LIVE</div>
+                            <div class="tile-value" id="count-live">0</div>
+                        </button>
+                        <button class="tile tile-status" data-status="UAT">
+                            <div class="tile-title">UAT</div>
+                            <div class="tile-value" id="count-uat">0</div>
+                        </button>
+                        <button class="tile tile-status" data-status="PIP">
+                            <div class="tile-title">PIP</div>
+                            <div class="tile-value" id="count-pip">0</div>
+                        </button>
+
+                        <div class="tile tile-summary">
+                            <div class="tile-title">Total Projects</div>
+                            <div class="tile-value" id="kpi-total">0</div>
+                        </div>
+                        <div class="tile tile-summary">
+                            <div class="tile-title">Live</div>
+                            <div class="tile-value" id="kpi-live">0</div>
+                        </div>
+                        <div class="tile tile-summary warn">
+                            <div class="tile-title">High Priority WIP + UAT</div>
+                            <div class="tile-value" id="kpi-high-wip-uat">0</div>
+                        </div>
+                        <div class="tile tile-summary warn">
+                            <div class="tile-title">High Priority FRD + PIP</div>
+                            <div class="tile-value" id="kpi-high-frd-pip">0</div>
+                        </div>
+                        <div class="tile tile-priority">
+                            <div class="tile-title">Priority</div>
+                            <div class="tile-priority-buttons">
+                                <button class="mini-chip" data-priority="High">High</button>
+                                <button class="mini-chip" data-priority="Low">Low</button>
+                                <button class="mini-chip" data-priority="Medium">Medium</button>
+                            </div>
+                        </div>
+                        <a class="tile tile-link clickable" href="projects.html">
+                            <div class="tile-title">Go to Projects</div>
+                            <div class="tile-value"><i class="fas fa-arrow-right"></i></div>
+                        </a>
+                        <a class="tile tile-link clickable" href="changes.html">
+                            <div class="tile-title">Go to Changes</div>
+                            <div class="tile-value"><i class="fas fa-arrow-right"></i></div>
+                        </a>
+                        <button class="tile tile-clear" id="clearSlicers">Clear all slicers</button>
+                    </div>
+                </div>
+                
+                <!-- KPI Cards (secondary) -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-project-diagram"></i></div>
+                        <div class="kpi-content"><h3 id="total-projects">0</h3><p>Total Projects</p></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-play-circle"></i></div>
+                        <div class="kpi-content"><h3 id="live-projects">0</h3><p>Live Projects</p></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-clock"></i></div>
+                        <div class="kpi-content"><h3 id="delayed-projects">0</h3><p>Delayed Projects</p></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                        <div class="kpi-content"><h3 id="total-managers">0</h3><p>Project Managers</p></div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Projects by Status</h3>
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Projects by Country</h3>
+                        <canvas id="countryChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Projects by Priority</h3>
+                        <canvas id="priorityChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Project Managers Workload</h3>
+                        <canvas id="managerChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <select id="countryFilter">
+                            <option value="">All Countries</option>
+                        </select>
+                        <select id="priorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                        <select id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="LIVE">LIVE</option>
+                            <option value="FRD">FRD</option>
+                            <option value="TBE">TBE</option>
+                            <option value="PIP">PIP</option>
+                            <option value="DEV">DEV</option>
+                            <option value="UAT">UAT</option>
+                            <option value="NA">NA</option>
+                        </select>
+                        <button id="exportBtn" class="btn btn-primary">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Çelebi Digital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="utils.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

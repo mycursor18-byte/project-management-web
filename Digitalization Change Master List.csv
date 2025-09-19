@@ -1,0 +1,23 @@
+CM Number,Company,Change Request Category,Project Name,Description,Requestor,Request Date,Change Item,Priority,Risk Level,Change Process Status,Implementation Status,Begin Date,End Date
+CM202507/04,Global,Enhancement,Global Operations Process Compliance,"1) Airline Name Change – AnadoluJet to AJet
+The system still reflected the outdated name “AnadoluJet.
+2) Missing Airlines in the System
+Despite prior requests, the following airlines had not been added: Iran Aseman, Sichuan Airlines, Wizz Air Budapest.",ONUR KAN ÖDE?,1.07.2025,PowerApps,Normal,Low,Success,Success,24.06.2025,24.06.2025
+CM202507/03,Global,Enhancement,Global Operations Process Compliance,Our request to add five new questions to the existing checklist had not been implemented.,ONUR KAN ÖDE?,1.07.2025,PowerApps,Normal,Medium,Success,Success,24.06.2025,24.06.2025
+CM202507/02,Global,Customization,HOTO,Need to update TIME ZONE to turkey in HOTO report,BERK CEM?L ÖZCAN,1.07.2025,PowerApps,Normal,Low,Success,Success,2.06.2025,2.06.2025
+CM202507/01,Global,Customization,GSE Cleaning,"add CLC,GCT and TBR in GSE Cleaning app",BERK CEM?L ÖZCAN,1.07.2025,PowerApps,Normal,Low,Success,Success,25.06.2025,25.07.2025
+CM202506/17,Global,Customization,CELEBI SMART CHECK-IT (NALLIAN CHECKLIST),Need to add additional questions for Frankfurt Latam cargo,Umut Yigit,20.06.2025,PowerApps,Normal,Medium,Success,Success,18.06.2025,19.06.2025
+CM202506/02,Global,Enhancement,HOTO,"Need to add three additional questions in HOTO.
+
+State of Charge (SOC)
+Fuel level
+Working Hour",BERK CEM?L ÖZCAN,9.06.2025,PowerApps,Normal,Low,Success,Success,6.06.2025,9.06.2025
+CM202506/01,Global,Enhancement,Global Operations Process Compliance,Airside Safety Checklist need to be added in Global Operations Process Compliance PowerApps,ONUR KAN ÖDE?,9.06.2025,PowerApps,Normal,Low,Success,Success,9.06.2025,9.06.2025
+CM202504/47,Global,Customization,CREST | Celebi Real-time Equipement Servicability Tracker,Adding non-motorised equipment in CREST | Celebi Real-time Equipement Servicability Tracker,UMAR BHAT,29.04.2025,PowerApps,Normal,Low,Success,Success,4.04.2025,4.04.2025
+CM202504/46,Global,Customization,GSE Cleaning,India technic team has asked to add equipment scheduling in GSE Cleaning PowerApps.,UMAR BHAT,29.04.2025,PowerApps,Normal,Medium,Success,Success,14.04.2025,14.04.2025
+CM202504/45,Global,Enhancement,Customer Meeting Tracker,Need to add a tab to view pending action for all & for personal.,SALVIN FERNANDES,29.04.2025,PowerApps,Normal,Low,Success,Success,7.04.2025,8.04.2025
+CM202503/11,Global,Enhancement,CELEBI SMART CHECK-IT (NALLIAN CHECKLIST),Need to add staff name on email notification.,VURAL ERG?N,17.03.2025,PowerApps,Normal,Low,Success,Success,3.03.2025,3.03.2025
+CM202503/10,Global,Customization,Global Operations Process Compliance,Quality team had asked to add old Global Operations Process Compliance data for the month of Jan'2025 to add in new Global Operations Process Compliance PowerApps database. ,ÖZGE DÜZGÜN,17.03.2025,PowerApps,Normal,Medium,Success,Success,12.02.2025,13.02.2025
+CM202501/30,Global,Customization,GSE Cleaning,GSE Cleaning - Need to add crew bus questionnaire,BERK CEM?L ÖZCAN,28.01.2025,PowerApps,Normal,Medium,Success,Success,28.01.2025,28.01.2025
+CM202501/29,Global,Customization,CREST | Celebi Real-time Equipement Servicability Tracker,"In CREST | Celebi Real-time Equipement Servicability Tracker, since snag dropdown was in only English language due to which staff were facing difficulty to raise equipment breakdown. So, Snag Dropdown is required in Turkish language",UTKU SO?UR,28.01.2025,PowerApps,Normal,Medium,Success,Success,22.01.2025,22.01.2025
+,Global,Customization,Un-Invoiced ,Working to Identify and Calculate Uninvoiced SCFs missing in Database,Sinka Krisztián,08.09.2025,Dashboard,Normal,Medium,Success,Success,08.09.2025,
